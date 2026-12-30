@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+readonly FILTER_PATH="/usr/libexec/cups/filter/rastertopebble"
+readonly PPD_PATH="/Library/Printers/PPDs/Contents/Resources/Evolis-Pebble-Monochrome.ppd"
+
+URI="$(/usr/sbin/lpinfo -v 2>/dev/null | /usr/bin/awk '$1 == "direct" && $2 ~ /^usb:\/\/EVOLIS\/Pebble/ { print $2; exit }')"
+
+if [ -n "$URI" ]; then
+  /usr/sbin/lpadmin -p EVOLIS_Pebble -E -v "$URI" -P "$PPD_PATH"
+else
+  echo "Evolis Pebble not connected: driver installed, queue not created. Re-open the installer after connecting the printer."
+fi
+
+if [ ! -x "$FILTER_PATH" ] || [ ! -f "$PPD_PATH" ]; then
+  echo "Driver payload installation verification failed." >&2
+  exit 1
+fi
+
+exit 0
