@@ -25,6 +25,34 @@ enum SelfTest {
         }
         NSApp.activate(ignoringOtherApps: true)
         await pause(1.5)
+        if ProcessInfo.processInfo.environment["SELFTEST_CAPTURES"] != nil {
+            // Captures du README : carte fictive, données isolées.
+            let blue = RGBA(hex: 0x1F5BFF), orange = RGBA(hex: 0xE76F51)
+            let texts = ["Prénom Nom": "Sofia Martin", "Fonction": "Directrice artistique",
+                         "+000 00 00 00 00\nadresse@exemple.com\nwww.exemple.com": "+000 00 00 00 00\nsofia@exemple.com\nwww.exemple.com"]
+            var d = Templates.all[0]; d.name = "Carte de Sofia"
+            func brand(_ e: CardElement) -> CardElement {
+                var e = e
+                if e.color == orange { e.color = blue }
+                if let t = texts[e.text] { e.text = t; e.name = t.components(separatedBy: "\n")[0] }
+                return e
+            }
+            d.front.elements = d.front.elements.map(brand); d.back.elements = d.back.elements.map(brand)
+            d.back.background = RGBA(hex: 0x16181D)
+            app.open(d, saved: true)
+            pc.supplies.enabled = true; pc.supplies.ribbonLeft = 72; pc.supplies.cardsLeft = 140
+            pc.supplies.currency = "EUR"; pc.supplies.ribbonPrice = 50; pc.supplies.cardPrice = 0.2
+            for t in ["light", "dark"] {
+                UserDefaults.standard.set(t, forKey: "theme"); await pause(0.8); shot(t == "light" ? "editeur-clair" : "editeur-sombre")
+            }
+            UserDefaults.standard.set("light", forKey: "theme")
+            app.selection = app.side.elements.first { $0.kind == .qr }?.id; await pause(0.6); shot("qr-code")
+            app.showBack = true; await pause(0.6); shot("verso"); app.showBack = false
+            for (s, n) in [(Sheet.library, "modeles"), (.print, "impression"), (.supplies, "consommables")] {
+                app.sheet = s; await pause(2.5); shot(n); app.sheet = nil; await pause(0.8)
+            }
+            fflush(stdout); exit(0)
+        }
         let win = NSApp.windows.first { $0.isVisible && $0.canBecomeMain }!
         shot("1-editeur")
         let sc = scale, H = win.contentView!.bounds.height

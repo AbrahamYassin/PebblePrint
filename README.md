@@ -10,10 +10,29 @@
 
 Concevez et imprimez des cartes PVC avec l'Evolis Pebble, sur Mac Apple Silicon. Ce dépôt contient **l'application** et **le pilote d'impression**. Tout fonctionne hors connexion.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/editeur-sombre.png">
+  <img alt="Éditeur de PebblePrint avec une carte de visite, les outils à gauche et les propriétés à droite" src="docs/captures/editeur-clair.png">
+</picture>
+
 - Éditeur de cartes CR80 : textes, images, formes, calques, modèles, recto et verso
 - QR code généré à partir d'un simple lien
 - Impression directe, avec aperçu exact, et export PDF ou PNG
 - Compteur de ruban et de cartes, avec alerte et coût estimé
+
+## Captures d'écran
+
+| QR code à partir d'un lien | Recto et verso |
+|---|---|
+| ![QR code sélectionné, avec son lien modifiable](docs/captures/qr-code.png) | ![Verso de la carte dans l'éditeur](docs/captures/verso.png) |
+
+| Modèles | Impression, avec aperçu exact et coût |
+|---|---|
+| ![Modèles de cartes fournis](docs/captures/modeles.png) | ![Fenêtre d'impression](docs/captures/impression.png) |
+
+| Compteur de ruban et de cartes | Installeur du pilote et de l'application |
+|---|---|
+| ![Réglages des consommables](docs/captures/consommables.png) | ![Installeur en deux étapes](docs/captures/installeur.png) |
 
 ## Installation
 
@@ -60,6 +79,7 @@ scripts/swiftw.sh --product StudioCheck
 .build/release/StudioCheck                 # tests sans carte ni ruban ; pilote installé requis
 scripts/selftest.sh /tmp/pp                # test de l'interface
 scripts/selftest-installer.sh /tmp/pp      # test de l'installeur, pilote simulé
+scripts/selftest.sh /tmp/pp captures       # refait les captures d'écran, données fictives
 ```
 
 | Dossier | Contenu |

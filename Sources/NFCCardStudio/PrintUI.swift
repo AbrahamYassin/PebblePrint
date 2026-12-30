@@ -140,7 +140,7 @@ struct PrintView: View {
                         if ink == .black { Label("Exige un ruban noir. Avec un ruban couleur YMCKO, choisissez « Niveaux de gris ».", systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
                         Picker("Rendu des contours", selection: $sharp) { Text("Lissé (photos)").tag(false); Text("Net (texte fin)").tag(true) }
                         if doc.hasBack {
-                            Picker("Faces à imprimer", selection: $both) { Text("Recto seul").tag(false); Text("Recto verso").tag(true) }.pickerStyle(.segmented)
+                            Picker("Faces à imprimer", selection: $both) { Text("Recto seul").tag(false); Text("Recto verso").tag(true) }
                             if both {
                                 Toggle("Tourner le verso de 180°", isOn: $flip)
                                 Text("Cette imprimante n'a pas de recto verso automatique : l'application vous demandera de remettre les cartes.").font(.caption).foregroundStyle(.secondary)
